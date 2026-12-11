@@ -1,0 +1,9 @@
+catalogo,transmision,calendario,medida,dosis_pct,condiciones,grado,nominacion,grado_menos_nominacion
+core,density,renew_each_infectious_timescale,cross1000,5,480,845.927191146,861.851250347,-15.9240592014
+core,density,renew_each_infectious_timescale,cross1000,10,480,796.754916233,771.670803733,25.0841125
+core,frequency,one_shot_infectious_timescale,cross1000,5,480,1010.77342865,1012.45318594,-1.67975729167
+core,frequency,one_shot_infectious_timescale,cross1000,10,480,1007.68593776,1005.22168941,2.46424835069
+core,frequency,renew_each_infectious_timescale,cross_rate1000,5,480,5.17310830363,5.31112431182,-0.138016008189
+core,frequency,renew_each_infectious_timescale,cross_rate1000,10,480,4.82607136945,4.6435220167,0.182549352745
+stress,frequency,renew_each_infectious_timescale,cross1000,5,160,715.802872135,685.627727083,30.1751450521
+stress,frequency,renew_each_infectious_timescale,cross1000,10,160,676.907097656,555.10516224,121.801935417

@@ -1,0 +1,28 @@
+{
+  "fecha_utc": "2026-12-10T14:08:15.987578+00:00",
+  "grafos": 960,
+  "contrastes_recalculados": 123,
+  "huella_tabla_primaria": "e436a19e448d084e8827a9027a76450d3e9fd53064d11b4aaad8d34f4ac45015",
+  "huella_codigo": "5f2a6da2644748877a210c79caa06156353ca46cda9817926633df97d7892df2",
+  "verificacion_local_filasySHA256": {
+    "outcomes": 1032960,
+    "nomination_pair_episodes": 2361600,
+    "observation_episodes": 345600,
+    "landmarks_sellados": 21692160
+  },
+  "maxima_discrepancia_absoluta": {
+    "estimacion": 8.526512829121202e-14,
+    "ee": 3.677613769070831e-16,
+    "gl": 2.3590018827235326e-11,
+    "li": 8.526512829121202e-14,
+    "ls": 1.1368683772161603e-13
+  },
+  "todos_los_desenlaces": {
+    "extintos": 0,
+    "cruces_cero": 0,
+    "comunidades_16": 1032960
+  },
+  "archivos_hitos_por_recuperar": 0,
+  "bytes_totales_archivos_hitos": 763494166,
+  "estatus_catalogo_productor": "verified"
+}

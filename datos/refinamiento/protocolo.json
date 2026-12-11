@@ -1,0 +1,16 @@
+{
+  "id": "r4-refinamiento-temporal-plan-1",
+  "referencia": "R4 ec3ba9ebe54115cd86951781c55700252ecb7ac22761de34a45c024aea84a5ae",
+  "alcance": "La elección de brazos se hizo con conocimiento de R4. Los criterios de esta comprobación numérica se fijan antes de observar la dinámica a pasos finos. El cómputo genera datos para un análisis externo.",
+  "unidad": "Grafo. Cuatro grafos elegidos por hash en cada uno de los 30 estratos de perfil y tamaño. Dentro de cada grafo se promedian primero los cuatro bloques de dos observaciones por dos dinámicas. Se da igual peso a cada estrato.",
+  "desenlace": "Y = 1000 * intercommunity_infections / N hasta el tiempo físico 200. Se comparan brazos dentro del mismo grafo y bloque.",
+  "mallas": {"historica": 0.025, "refinadas": [0.0125, 0.00625]},
+  "politicas": {"D": "grado observado", "K": "nominación con sustitución", "U": "nominación de una sola mención", "P": "sorteo poblacional"},
+  "condiciones": [
+    {"pregunta": "Equivalencia de las nominaciones", "m": 0.10, "q": 0.075, "criterio": "El intervalo para U menos K queda íntegramente dentro de (-1, 1) cruces por mil en cada malla refinada."},
+    {"pregunta": "Inversión material", "m": 0.10, "q": [0.05, 0.10], "criterio": "Para D menos K y D menos U, ambos límites superiores están por debajo de -1 al 5 % y ambos inferiores por encima de +1 al 10 %, en cada malla refinada."},
+    {"pregunta": "Beneficio frente al azar", "m": 0.10, "q": 0.075, "criterio": "Para cada política local se publica P menos política con su intervalo en cada malla. Un límite inferior mayor que 1 indica beneficio material con el margen de R4. La coincidencia exacta con un valor puntual histórico no es un requisito."}
+  ],
+  "inferencia_externa": "Familia de 16 intervalos bilaterales simultáneos nominales del 95 % (ocho contrastes por cada una de dos mallas). Para cada contraste se usa la media de estratos y la varianza entre los cuatro grafos de cada estrato. Aplicar Welch–Satterthwaite como en R4, con denominador 4 para las varianzas de las medias y 3 grados de libertad por estrato; Bonferroni con alfa 0,05/16 por intervalo. Una varianza estimada nula en todos los estratos sin identidad demostrada deja la inferencia indeterminada.",
+  "interpretacion": "Se informarán también los contrastes con paso histórico dentro de los mismos 120 grafos y sus desplazamientos pareados como descripción. Un intervalo que atraviese un margen deja indeterminada esa conclusión. Con cuatro grafos por estrato, la precisión puede ser insuficiente. La sensibilidad se circunscribe a estas tres coberturas y pasos discretos."
+}

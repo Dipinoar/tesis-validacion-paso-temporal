@@ -1,27 +1,30 @@
-# Validación del paso temporal
+# Datos de la tesis sobre protección temporal en redes
 
-Material complementario de la tesis *Focalización de la protección temporal con información local en redes sociales modulares dirigidas*. Documenta la comprobación del 19 de octubre de 2026, en la que se eligió un paso temporal de **0,025** para el simulador.
+Material complementario de *Focalización de la protección temporal con información local en redes sociales modulares dirigidas*, tesis de Magíster en Estadística de Diego Pino. Las redes, los participantes y los episodios provienen de simulaciones.
 
-## Diseño y resultado
+## Elegir un conjunto
 
-Se evaluaron cinco pasos temporales en cuatro casos sintéticos que combinan los modelos SISA y SIRA con transmisión por frecuencia o por densidad. Para cada caso se usaron 20.000 redes de 2.048 nodos. Se compararon un control y una intervención aleatoria al 1 %. En total se completaron 400.000 ejecuciones del motor y se obtuvieron 800.000 resultados de brazo.
+| Conjunto | Qué contiene | Dónde empezar |
+| --- | --- | --- |
+| Exploración | Escenarios, redes, 665.600 desenlaces y sus hitos. Incluye las tablas de los contrastes de dosis del capítulo 4. | [Datos y tablas de exploración](datos/exploracion/) |
+| Saturación | Seis tablas por cada uno de los 960 grafos. Incluye 718.080 desenlaces y las comparaciones del capítulo 5. | [Datos y tablas de saturación](datos/saturacion/) |
+| Nominación | Siete tablas por cada uno de los 960 grafos. Incluye 1.032.960 desenlaces, los 123 intervalos del capítulo 6 y el mapa de las 41 combinaciones. El piloto de selección se distribuye por separado. | [Datos y tablas de nominación](datos/nominacion/) |
+| Refinamiento temporal | Los 120 grafos de la comprobación de sensibilidad, con sus dos mallas refinadas y la referencia histórica. | [Datos y tablas del refinamiento](datos/refinamiento/) |
+| Validación del paso temporal | Protocolo, resultados agregados de las 400.000 ejecuciones de octubre, 256 comparaciones y los estadísticos conservados en 320 bloques. | [Protocolo y datos de validación](datos/validacion/) |
 
-La regla exigía comparar cada paso candidato con el inmediatamente más fino y con la referencia de 0,00625. Para seleccionar un paso debían cumplirse los criterios de equivalencia y precisión en ese nivel y en los niveles más finos exigidos por el protocolo. Los pasos 0,0125 y 0,025 cumplieron la regla. Los pasos 0,05 y 0,1 la incumplieron.
+Los conteos de las tres campañas corresponden a desenlaces finales. Cada trayectoria aporta también registros en distintos momentos del seguimiento. El refinamiento reutiliza grafos de nominación. La validación de octubre emplea cuatro casos sintéticos propios.
 
-Por ejemplo, en SISA con transmisión por frecuencia, la diferencia media de transmisiones **totales** por mil nodos entre el paso 0,025 y la referencia fue de −3,33 en el control y de −3,27 con la intervención aleatoria. El margen predefinido para esta medida era de 10 transmisiones totales por mil. La tesis evalúa por separado la sensibilidad de las transmisiones *entre comunidades*.
+## Descargar
 
-## Cómo consultar los archivos
+Las tablas de resultados, el protocolo, el informe de validación y los inventarios se pueden descargar juntos. Cada carpeta explica la unidad de observación y las claves de sus tablas. [Descargar todas las tablas y la validación (ZIP)](https://github.com/Dipinoar/tesis-validacion-paso-temporal/archive/refs/tags/datos-tesis-1.zip)
 
-- Los cinco pasos, las tolerancias, la semilla y el diseño de los casos están en el [protocolo estadístico](protocolo.json).
-- La decisión para cada paso está en `analysis.candidatePass`. Las 256 comparaciones y las 160 celdas agregadas están en `analysis.comparisons` y `analysis.aggregates` del [informe de resultados](informe.json).
+Los registros de simulación se distribuyen en 13 paquetes ZIP que conservan los 14.974 Parquet originales (6,27 GB antes de empaquetarlos). [Descargar los paquetes de simulación](https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/tag/datos-tesis-1) · [Consultar tamaños y huellas de los paquetes](descargas.csv)
 
-## Correspondencia con los archivos originales
+Para descargar todos los ZIP de simulación con GitHub CLI y comprobar su integridad en macOS o Linux:
 
-El protocolo público contiene el objeto `protocol` completo del registro original. Su huella SHA-256, calculada sobre el JSON compacto con claves ordenadas y sin salto de línea final, es `d8d58fdd6e3db4fe68457e9e1a26fb5c43e8e109878a94886a66f0b282ec9195`. El campo `protocolSha256` del informe identifica ese mismo diseño.
+```sh
+gh release download datos-tesis-1 --repo Dipinoar/tesis-validacion-paso-temporal --pattern '*.zip' --dir paquetes
+gh release download datos-tesis-1 --repo Dipinoar/tesis-validacion-paso-temporal --pattern SHA256SUMS --dir paquetes
+(cd paquetes && shasum -a 256 -c SHA256SUMS)
+```
 
-La versión pública del informe conserva íntegro el bloque `analysis`, los conteos de ejecución y la decisión final. Se omitieron metadatos operativos, entre ellos las rutas locales del equipo. Los dos archivos originales que dieron lugar a este suplemento se identifican por sus huellas SHA-256.
-
-| Archivo original | SHA-256 del archivo original |
-| --- | --- |
-| `dt-confirmatory/protocol.lock.json` | `d8707ff50fd3b51abcb4060ea3badf7fe833159737078f5c78376055151b4055` |
-| `dt-confirmatory-streaming/dt-verification-report.streaming.json` | `bf0a88389839072e664363c4910e9267ecbe04b55b0de110348c165185a04615` |

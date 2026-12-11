@@ -1,0 +1,351 @@
+{
+  "protocol_id": "sensibilidad-nominacion-analisis-v2",
+  "analysis_version": 2,
+  "frozen_date_chile": "2026-11-28",
+  "campaign_id": "saturation-v3-nominacion-production-20261127-v1",
+  "status": "prospectivo_preproduccion",
+  "scope": "Especificación del análisis externo de desenlaces sellados. El productor escribe contadores, hitos y metadatos. El protocolo se fija antes de observar las nuevas transmisiones.",
+  "scientific_question": "A igual presupuesto de entrevistas y protección, ¿cuánto se gana al usar información local frente al sorteo poblacional y en qué condiciones resolver de otro modo las nominaciones repetidas cambia la elección entre grado observado y conocidos?",
+  "grid": {
+    "fraction_unit": "ppm de la población por episodio",
+    "primary": {
+      "m_ppm": 100000,
+      "q_ppm": 75000
+    },
+    "q_ppm_by_m_ppm": {
+      "10000": [
+        5000,
+        6000,
+        7500,
+        9000,
+        9500,
+        10000
+      ],
+      "25000": [
+        5000,
+        10000,
+        12500,
+        15000,
+        18750,
+        22500,
+        23750,
+        25000
+      ],
+      "50000": [
+        5000,
+        10000,
+        25000,
+        30000,
+        37500,
+        45000,
+        47500,
+        50000
+      ],
+      "100000": [
+        5000,
+        10000,
+        25000,
+        50000,
+        60000,
+        75000,
+        90000,
+        95000,
+        100000
+      ],
+      "200000": [
+        5000,
+        10000,
+        25000,
+        50000,
+        100000
+      ],
+      "400000": [
+        5000,
+        10000,
+        25000,
+        50000,
+        100000
+      ]
+    },
+    "primary_cells": 1,
+    "secondary_cells": 40,
+    "secondary_definition": "Todos los pares explícitos excepto la celda principal. Cada par se evalúa en el conjunto de 30 estratos con los pesos fijados.",
+    "reason": "En V3, con q/m nominal de 0,75, el ganador medio cambió al variar simultáneamente la cobertura y las entrevistas. La referencia histórica motivó seleccionar la escala m=10 %.",
+    "historical_context_only": {
+      "source": "V3 de saturación, resultados/contrastes_catalogo.csv, grado_menos_conocidos",
+      "q_over_m": 0.75,
+      "units": "cruces por 1.000 nodos",
+      "cells": [
+        {
+          "m_ppm": 10000,
+          "q_ppm": 7500,
+          "D_minus_K_v3": -2.35
+        },
+        {
+          "m_ppm": 25000,
+          "q_ppm": 18750,
+          "D_minus_K_v3": -3.86
+        },
+        {
+          "m_ppm": 50000,
+          "q_ppm": 37500,
+          "D_minus_K_v3": -3.19
+        },
+        {
+          "m_ppm": 100000,
+          "q_ppm": 75000,
+          "D_minus_K_v3": 5.67
+        }
+      ],
+      "use": "Motivación y referencia de magnitud. Todas las estimaciones, IC y decisiones de este protocolo usan exclusivamente los 960 grafos nuevos, incluido el brazo de grado."
+    }
+  },
+  "endpoint": {
+    "logical_table": "outcomes",
+    "raw_counter": "intercommunity_infections",
+    "definition": "Número acumulado de transiciones S→I atribuibles a un emisor de otra comunidad hasta H. Un nodo puede contribuir en más de una ocasión. Las reactivaciones A→I se registran aparte.",
+    "horizon": 200,
+    "final_horizon_step": 8000,
+    "time_step": 0.025,
+    "units": "eventos acumulados por 1.000 nodos",
+    "Y": "1000 * intercommunity_infections / N",
+    "arithmetic": "Convertir el contador entero sin signo a entero con signo de rango suficiente o a flotante antes de efectuar restas. Conservar precisión completa hasta presentar los resultados."
+  },
+  "policy_ids": {
+    "D": "degree_egos",
+    "K": "acquaintance_nominees",
+    "U": "acquaintance_single_name",
+    "R_K": "random_same_nominees",
+    "R_U": "random_same_single_name_nominees",
+    "R_D": "random_same_egos",
+    "P": "population_random"
+  },
+  "estimands": {
+    "eta": {
+      "role": "efecto primario en la celda principal, secundario en las otras 40",
+      "coefficients": {
+        "U": 1,
+        "K": -1
+      },
+      "positive": "Aceptar la primera mención repetida produce más cruces que buscar un sustituto."
+    },
+    "a_K": {
+      "role": "ventaja de conocidos con sustituto frente a grado",
+      "coefficients": {
+        "D": 1,
+        "K": -1
+      },
+      "positive": "Conocidos con sustituto produce menos cruces que grado."
+    },
+    "a_U": {
+      "role": "ventaja de conocidos con una sola mención frente a grado",
+      "coefficients": {
+        "D": 1,
+        "U": -1
+      },
+      "positive": "Conocidos con una sola mención produce menos cruces que grado."
+    }
+  },
+  "contrast_identity": "eta = a_K - a_U en cada bloque y en el promedio. El IC de eta se obtiene directamente de las diferencias emparejadas U-K, conservando su covarianza.",
+  "paired_estimation": {
+    "stratum_key": [
+      "profile_id",
+      "N"
+    ],
+    "graph_key": [
+      "campaign_id",
+      "graph_id"
+    ],
+    "block_key": [
+      "campaign_id",
+      "graph_id",
+      "l",
+      "d"
+    ],
+    "strata": 30,
+    "graphs_per_stratum": 32,
+    "observation_replicates_per_graph": 2,
+    "dynamic_replicates_per_observation": 2,
+    "graph_estimand": "Para un contraste T de una celda, formar T_hgld dentro del mismo bloque. T_hg es la media aritmética de las cuatro diferencias (dos l por dos d).",
+    "stratum_estimand": "T_h = sum_g(T_hg)/32.",
+    "catalog_estimand": "T_hat = sum_h(T_h)/30. Se aplican pesos iguales a los 30 estratos fijos sin ponderación por N o por total acumulado de eventos.",
+    "unit": "Grafo independiente dentro del estrato. Las 3.840 parejas observación-dinámica y las filas de los brazos se mantienen anidadas en los 960 grafos."
+  },
+  "inference": {
+    "family": "Una familia confirmatoria de 123 contrastes con cobertura simultánea nominal aproximada de Monte Carlo del 95 % en el catálogo fijo.",
+    "alpha_global": 0.05,
+    "method": "Bonferroni ponderado con intervalos bilaterales t de Welch–Satterthwaite a partir de las varianzas entre grafos de cada estrato.",
+    "groups": {
+      "principal": {
+        "cell_count": 1,
+        "contrasts_per_cell": [
+          "eta",
+          "a_K",
+          "a_U"
+        ],
+        "contrast_count": 3,
+        "alpha_group": 0.04,
+        "alpha_per_interval": "0.04 / 3",
+        "upper_t_quantile": "1 - 0.04 / (2 * 3)"
+      },
+      "otras_celdas": {
+        "cell_count": 40,
+        "contrasts_per_cell": [
+          "eta",
+          "a_K",
+          "a_U"
+        ],
+        "contrast_count": 120,
+        "alpha_group": 0.01,
+        "alpha_per_interval": "0.01 / 120",
+        "upper_t_quantile": "1 - 0.01 / (2 * 120)"
+      }
+    },
+    "justification": "La asignación concentra precisión en la pregunta principal y reserva cobertura conjunta para comparar las 40 condiciones restantes. La desigualdad de Bonferroni admite la dependencia entre brazos y celdas.",
+    "standard_error": "En cada estrato h calcular s_h² = sum_g[(T_hg-T_h)²]/31. Definir v_h = s_h²/32. EE = sqrt(sum_h v_h)/30.",
+    "degrees_of_freedom": "nu = (sum_h v_h)^2 / sum_h(v_h^2/31). Se mantiene nu sin redondear.",
+    "interval": "[T_hat - t_quantile(nu)*EE, T_hat + t_quantile(nu)*EE] para el grupo del contraste.",
+    "zero_variance": "Si EE=0, registrar el valor observado y verificar las identidades del diseño. Solo una identidad demostrada para todo grafo admisible permite declarar el valor determinista exacto. Una muestra sin variabilidad observada sin esa demostración se marca como inferencia indeterminada, sin sustituirla por un IC degenerado.",
+    "scope": "Bandas simultáneas en las celdas discretas medidas. No se extrapolan a dosis intermedias, otras familias de redes, redes reales o a una curva continua."
+  },
+  "practical_margin": {
+    "delta": 1.0,
+    "units": "una transmisión intercomunitaria acumulada por 1.000 nodos hasta H=200",
+    "equivalence_band": [
+      -1.0,
+      1.0
+    ],
+    "endpoints": "abiertos",
+    "interpretation": "Criterio de relevancia operativo de la simulación. Un evento acumulado por mil equivale a 125 eventos en una red de 125.000 nodos o a 1.000 en una de un millón. Es una decisión de diseño anterior a los nuevos datos, sin pretensión de validación empírica o social.",
+    "application": "La misma escala absoluta se usa para las 41 celdas. Las comparaciones usan límites sin redondear.",
+    "historical_scale": "El margen principal de 1 cruce por 1.000 equivale aproximadamente al 0,11 % de los 894,36 cruces por 1.000 históricos con grado en la celda principal.",
+    "sensitivity": {
+      "alternative_deltas": [
+        5,
+        10
+      ],
+      "rule": "Reclasificar equivalencia, diferencia material e inversión material con ambos márgenes, usando los mismos límites simultáneos sin redondear. Publicar las tres clasificaciones de cada celda. El margen primario es 1 y los otros son sensibilidades descriptivas predefinidas."
+    }
+  },
+  "decisions": {
+    "notation": "L(x), R(x) son extremos inferior y superior del IC simultáneo del contraste x; una cantidad exacta demostrada se evalúa como intervalo puntual solo para estas desigualdades. Un límite igual a cero no certifica signo, y tocar ±delta no certifica equivalencia ni una diferencia material por ese lado.",
+    "primary_direction": {
+      "higher_burden_single": "L(eta)>0",
+      "lower_burden_single": "R(eta)<0",
+      "otherwise": "dirección indeterminada"
+    },
+    "nomination_rule_difference": {
+      "equivalent": "L(eta)>-delta AND R(eta)<delta",
+      "material_more_crossings_single": "L(eta)>delta",
+      "material_fewer_crossings_single": "R(eta)<-delta",
+      "otherwise": "magnitud práctica indeterminada"
+    },
+    "preferred_against_degree": {
+      "nomination_wins": "L(a)>0",
+      "degree_wins": "R(a)<0",
+      "otherwise": "ganador indeterminado; se evalúan por separado a_K y a_U"
+    },
+    "winner_comparison": {
+      "switch_K_to_degree": "L(a_K)>0 AND R(a_U)<0",
+      "switch_degree_to_U": "R(a_K)<0 AND L(a_U)>0",
+      "same_nomination_winner": "L(a_K)>0 AND L(a_U)>0",
+      "same_degree_winner": "R(a_K)<0 AND R(a_U)<0",
+      "otherwise": "cambio o estabilidad del ganador indeterminado"
+    },
+    "robust_same_winner": "(same_nomination_winner OR same_degree_winner) AND equivalent. La coincidencia de ganador con una diferencia material se informa como estabilidad del signo con distinta magnitud.",
+    "practical_tie_against_degree": "L(a_K)>-delta AND R(a_K)<delta AND L(a_U)>-delta AND R(a_U)<delta. Esta clasificación es adicional: se informan por separado posibles ganadores estrictos o inversiones pequeñas en magnitud.",
+    "separate_axes": "Informar siempre dirección, magnitud práctica del efecto eta y los dos contrastes frente a grado. Una inversión estadística puede coexistir con ventajas de ambos protocolos dentro del margen práctico. La falta de significación o de precisión por sí sola no demuestra equivalencia.",
+    "catalog_scope": "Para afirmar robustez del ganador en toda la grilla deben cumplir robust_same_winner las 41 celdas. Los ganadores de distintas celdas pueden ser diferentes. Para una afirmación acotada a las secundarias deben cumplirla las 40. Publicar además el conteo y la lista de celdas en cada categoría y las indeterminadas.",
+    "material_winner_reversal": "(L(a_K)>delta AND R(a_U)<-delta) OR (R(a_K)<-delta AND L(a_U)>delta). Esta inversión práctica exige ventajas superiores al margen en ambos sentidos. Se informa además de cualquier inversión direccional; cruzar cero en estimaciones puntuales no basta.",
+    "reversal_between_coverages": {
+      "m_ppm": 100000,
+      "q_low_ppm": 50000,
+      "q_high_ppm": 100000,
+      "contrasts": [
+        "a_K",
+        "a_U"
+      ],
+      "expected_direction": "Para cada regla, grado evita más cruces en q bajo y la nominación evita más en q alto.",
+      "criterion_per_rule": "R(a(q_bajo)) < -delta AND L(a(q_alto)) > delta. Evaluar por separado en cada regla sobre las mismas redes nuevas. Con delta=0 se evalúa solo el sentido.",
+      "criterion_both": "Exigir las dos desigualdades para cada una de las dos reglas. Se reutilizan los cuatro intervalos de la familia de 123. El criterio oficial usa delta=1.",
+      "classify": "Para cada extremo, distinguir evidencia de la ventaja requerida, evidencia contraria al criterio y precisión insuficiente. En q bajo, L(a)>-delta excluye la ventaja material postulada y L(a)>0 respalda al ganador contrario. En q alto, R(a)<delta excluye la ventaja material postulada y R(a)<0 respalda al ganador contrario. Informar los límites completos y conservar los casos que tocan un umbral como indeterminados. Si K pasa y U queda indeterminada, se confirma la inversión con K y sigue abierta con U. Para localizar un desplazamiento solo se citarán celdas observadas.",
+      "distinction": "Esta comparación entre dos coberturas mantiene fija la regla de nominación. winner_comparison y material_winner_reversal evalúan el cambio de regla dentro de una misma cobertura."
+    }
+  },
+  "mechanism": {
+    "role": "Descomposición descriptiva externa, adicional a la familia confirmatoria.",
+    "candidate_and_fill": "Y(R_U)-Y(R_K). Cambiar el conjunto de nominados con el sorteo y la prioridad poblacional compartidos, incluidos los cupos por relleno.",
+    "order_gain_K": "Y(R_K)-Y(K)",
+    "order_gain_U": "Y(R_U)-Y(U)",
+    "identity": "eta = (Y(R_U)-Y(R_K)) + (Y(R_K)-Y(K)) - (Y(R_U)-Y(U))",
+    "interpretation": "La diferencia atribuible al cambio de conjunto incluye el relleno. Los conteos de repeticiones, relleno y solapamiento permiten describir dónde cambió la selección. Identificar un efecto aislado del relleno requeriría variarlo por separado. Los dos protocolos conservan todos los contactos para reclutar entrevistados y medir grado; la comparación no estima el costo o ahorro de preguntar un único nombre en una encuesta real.",
+    "volume_and_composition": {
+      "comparisons": [
+        "U-K",
+        "D-K",
+        "D-U"
+      ],
+      "scale": "En cada bloque y brazo, C = Y, T = 1000·susceptible_to_infectious/N, p = C/T para T>0. C y T cuentan eventos S→I, incluidas reinfecciones posteriores. Registrar las cargas por 1.000 y la diferencia de p en puntos porcentuales.",
+      "paired_terms": {
+        "volume": "(p_A+p_B)*(T_A-T_B)/2",
+        "composition": "(T_A+T_B)*(p_A-p_B)/2"
+      },
+      "identity": "Cuando ambos T son positivos, verificar C_A-C_B = volumen + composición en el propio bloque. Calcular los términos antes de promediar réplicas, grafos y estratos.",
+      "zero_totals": "Si algún T es cero, conservar la diferencia de C y T de ese par. Registrar por brazo el número con T=0 y la fracción de pares descomponibles. Para el promedio sobre todos los bloques, aportar volumen y composición solo donde están definidos y la diferencia directa C_A-C_B en los restantes, con el peso original de cada bloque. Los tres aportes suman el contraste completo. En la fracción de cruces y su diferencia indicar el conjunto con denominadores positivos y su tamaño. La fracción del hito inicial puede quedar indefinida.",
+      "attribution": "Mostrar en unidades absolutas los dos componentes con sus signos, la diferencia de p y el residuo de pares con algún T=0. Una descripción de predominio del volumen en una celda requiere concordancia de signo con el contraste y magnitud del aporte de volumen superior a la de composición. Señalar cancelaciones, residuos y variación por familia y mezcla. La identidad es contable. Evitar cocientes respecto de un contraste próximo a cero e inferencias causales sobre protección especial de puentes."
+    },
+    "reach_and_coverage": {
+      "reach": "Por brazo publicar 1.000·ever_infected/N y reached_communities. Ambos incluyen el estado inicial. ever_infected cuenta nodos distintos alguna vez activos; las transmisiones acumuladas pueden contar varias entradas del mismo nodo.",
+      "first_arrival": "Con siembra uniforme global del 1 %, una comunidad puede estar alcanzada desde el inicio. Un primer cruce de arista entre dos comunidades puede llegar a una que ya tenía actividad. Las medidas presentes permiten describir carga y alcance acumulados. Estimar prevención de una primera llegada exigiría conocer las comunidades inicialmente libres y seguir el primer arribo a cada una.",
+      "rotation": "Por plan y observación publicar selected_unique_nodes y su fracción de N al cierre, que miden la unión de los 30 conjuntos protegidos; verificarla con unique_targets_cumulative del último episodio. Describir incorporaciones nuevas por diferencia de uniones consecutivas y solapamiento con el episodio anterior. Los planes compartidos por réplicas dinámicas se cuentan una vez en estos diagnósticos. La unión corresponde a las personas programadas para protección hasta H, incluidos los episodios posteriores a una eventual absorción. Se mide la cobertura del calendario exógeno completo."
+    },
+    "nomination_diagnostics": {
+      "unit": "Calcular por flujo de observación, episodio y prefijo de entrevistas. Cada nodo que figura como primer nombre cuenta una vez en su categoría de multiplicidad, 1, 2 o 3 y más. Sumar las menciones por separado de sus personas distintas. Identificar el denominador de cada media de grado o de aristas externas.",
+      "measures": "Informar repeticiones, sustituciones aceptadas y agotadas, candidatos únicos, cupos de relleno de cada brazo, desacuerdo 1−|seleccionados_K ∩ seleccionados_U|/B y rotación. Describir el grado real y los enlaces intercomunitarios de los primeros nombres por multiplicidad. El grado observado se informa únicamente donde se conoce, junto con el número de registros observables.",
+      "identification": "Los grados reales están disponibles para auditar el simulador. Mantenerlos fuera de las decisiones de las políticas. La asociación entre multiplicidad y grado es descriptiva bajo el reclutamiento por contactos. El contraste entre sorteos cambia el conjunto candidato y el relleno a la vez."
+    }
+  },
+  "validity_and_release": {
+    "eligible_catalog": "Las 41 celdas, los 960 grafos preasignados, los 3.840 bloques y los 269 brazos por bloque de la campaña nueva; horizonte completo de 8.000 pasos y sello final. Una trayectoria absorbida correctamente extendida hasta H es elegible. Se incluyen todos los bloques con cero transmisiones intercomunitarias y las extinciones anteriores al horizonte.",
+    "completeness": "Confrontar SHA-256 de especificación, manifiesto, motor y datos. Verificar 1.032.960 desenlaces finales, claves lógicas únicas, horizonte común y semillas compartidas por bloque. El piloto cuenta una vez bajo los mismos identificadores.",
+    "aliases": "Conservar una fila lógica por brazo cuando coinciden plan completo y semillas. Si la fuente canónica se reutilizó, verificar el puntero y la igualdad de los contadores sin añadir réplicas.",
+    "missing_data": "Resolver faltantes, duplicados o integridad antes de la inferencia confirmatoria. Sin catálogo completo, cualquier resumen se presenta como parcial y se pospone el veredicto confirmatorio. No imputar grafos, reemplazarlos por conveniencia, redistribuir sus pesos ni retirar celdas según su signo.",
+    "release": "En el informe externo registrar hashes de protocolo, manifiesto, datos sellados y código de análisis, versiones de dependencias y fecha UTC; exportar estimadores, EE, nu, intervalos y clasificación de las 41 celdas antes del redondeo de presentación.",
+    "amendments": "Registrar cualquier modificación como nueva versión fechada y conservar el original. Identificar expresamente las decisiones tomadas después de conocer los desenlaces como exploratorias.",
+    "landmarks": "Cruces y S→I acumulados enteros en todos los 21 hitos, incluidos el inicial y H=200. Verificar inicio en cero, monotonía, 0≤cruces≤S→I, igualdad exacta de ambos finales con outcomes, reanudación, cola tras absorción y equivalencia en brazos con planes y semillas coincidentes.",
+    "selection_checks": "En los 60 grafos del piloto de selección verificar presupuesto, conciliación de menciones, relleno, pertenencia del conjunto de primeros nombres al conjunto de sustitución en cada prefijo e igualdad de la corriente de entrevistas. En las cuatro celdas con B=M, el orden y el sorteo dentro de cada uno de los tres conjuntos deben tener el mismo plan, incluidos los cupos de relleno. El piloto evalúa el funcionamiento y el tamaño del soporte. La precisión de eta solo se estima con desenlaces.",
+    "reporting": "Entregar externamente las 41 celdas, los datos de control, la tabla confirmatoria, la comparación con sorteo y la descomposición por volumen y fracción. Destacar siempre m=10 % con q de 5 %, 7,5 % y 10 %; incluir las cargas de ambos brazos, denominadores, EE, límites sin redondear y clasificaciones indeterminadas. Rotular V2, V3 de saturación y la nueva campaña por separado. Usar todos los desenlaces sellados, sin condicionar el análisis a tamaño de brote, supervivencia de la trayectoria o un signo favorable."
+  },
+  "supersedes": {
+    "version": 1,
+    "sha256": "7ea8399ded5cc3ab8746a4e12bbb8a1d0e27c8ac7777952ed6c432b8a7d96990",
+    "timing": "Enmienda prospectiva anterior a obtener desenlaces en los grafos nuevos."
+  },
+  "baseline_context": {
+    "role": "Comparaciones descriptivas con el sorteo poblacional a igual cobertura, emparejadas por bloque. La inferencia confirmatoria se reserva a eta, a_K y a_U.",
+    "join": "Para cada q y bloque identificar un único control P con esa cobertura y presupuesto de entrevista ausente. La misma realización puede servir en varias celdas con igual q. El control sin protección es una referencia separada.",
+    "absolute": "Para D, K y U publicar las dos cargas medias comparadas y F_j = media(Y(P)-Y(j)) en cruces acumulados por 1.000. Usar el mismo orden de agregación por bloque, grafo y estrato que para los tres contrastes confirmatorios.",
+    "relative": "Para focalización informar 100·F_j/media(Y(P)). Para eta informar 100·eta/media(Y(K)). Para a_K y a_U usar la media de Y(D) como denominador. Son cocientes de medias del catálogo, con el denominador publicado. Si vale cero el porcentaje queda indefinido.",
+    "comparison": "Presentar en paralelo las ganancias frente a P y la distancia entre políticas informadas por celda. Un promedio por sí solo no justifica una declaración de superioridad para toda la grilla ni una inferencia confirmatoria sobre F_j."
+  },
+  "catalog_sensitivity": {
+    "role": "Análisis descriptivo de heterogeneidad y de la sensibilidad de la media a los pesos. Las 123 bandas cubren las medias equiponderadas del catálogo.",
+    "strata": "Por celda, presentar las tres medias de familia, las dos de mezcla y los seis cruces familia por mezcla con igual peso en sus estratos restantes. Para eta, a_K y a_U publicar los cuantiles empíricos 10, 50 y 90 de las diferencias medias por grafo (interpolación lineal), además de la media del catálogo.",
+    "weights": {
+      "family_order": [
+        "poisson",
+        "gamma_poisson",
+        "lognormal_poisson"
+      ],
+      "equal": "1/3, 1/3, 1/3",
+      "poisson_60": [
+        0.6,
+        0.2,
+        0.2
+      ],
+      "within_family": "Peso uniforme entre las dos mezclas y cinco tamaños."
+    },
+    "zero_crossing": "Sean P, G y L las diferencias medias de cada familia y B=(G+L)/2. Para peso Poisson w, la media es w·P+(1−w)·B. Si P≠B, w* = −B/(P−B). Informar si hay cambio interior (0<w*<1), empate en un extremo o ningún cruce en [0,1]. Si P=B, informar curva constante y, cuando ambos valen cero, empate en todo el rango. Reportar esta sensibilidad como propiedad de las medias estimadas.",
+    "scope": "El promedio depende de los pesos fijados para tres familias, cinco tamaños y dos mezclas. Las conclusiones se sitúan en las redes dirigidas estáticas simuladas con 16 comunidades, difusión SISA por frecuencia, siembra global y protección renovada."
+  }
+}

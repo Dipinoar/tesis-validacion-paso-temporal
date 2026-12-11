@@ -1,0 +1,9 @@
+archivo,bytes,sha256,parquet,filas,url
+nominacion-landmarks.zip,621590914,db66d41e4cd39a7adacad4b7e9c6bf71b64607cc9aca86ff18e0671d232e814c,960,21692160,https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/download/datos-tesis-1/nominacion-landmarks.zip
+nominacion-networks.zip,4946968,c81597723da42e96ce72b651b725b256aba74e60777b060e1e9ec9419f5a5108,960,960,https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/download/datos-tesis-1/nominacion-networks.zip
+nominacion-nomination-pair-episodes.zip,318661072,7610d4ea150c0e3a2275e65e69f9027e1cf4073f077db31c8f00f378d8d552a9,960,2361600,https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/download/datos-tesis-1/nominacion-nomination-pair-episodes.zip
+nominacion-observation-episodes.zip,175956748,dc80375f8eb7d0a6bcce0bb47fe6e074d671e71d22df7453b67ba0bb6ae29823,960,345600,https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/download/datos-tesis-1/nominacion-observation-episodes.zip
+nominacion-outcomes.zip,81195435,b58d58ed58b2c46a29ecc686eb3bb2a64301387b1f57e33b0c9f121c3a5a4a4f,960,1032960,https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/download/datos-tesis-1/nominacion-outcomes.zip
+nominacion-piloto-seleccion.zip,136501359,a94210eecdb3c814ce4b74f2d708f56d87b441a06a18efb20448fd767fcb0953,300,1134120,https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/download/datos-tesis-1/nominacion-piloto-seleccion.zip
+nominacion-scenarios.zip,10363751,1a7208441bdc76022abc1dd36381876cc42b79ead028e155fa573675d4ce9019,960,960,https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/download/datos-tesis-1/nominacion-scenarios.zip
+nominacion-selection-episodes.zip,1674384364,1163582b725686ff6ce68bcbb3611a413d332f896e221413de47a7975d283cbb,960,15436800,https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/download/datos-tesis-1/nominacion-selection-episodes.zip

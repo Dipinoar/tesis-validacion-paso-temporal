@@ -1,0 +1,51 @@
+{
+  "campana": "V3 Saturación, segunda campaña",
+  "fuente": "promedios_por_grafo.csv",
+  "sha256_fuente": "dc1b28937c83843f9170347078a410c6b64ef1ebf322aec64e06b8754d2090ea",
+  "unidad": "Diferencia grado menos conocidos de cruces por 1.000 nodos al horizonte 200. Media de cuatro pares de resultados por grafo.",
+  "entrevistado_pct": 10,
+  "grafos": 960,
+  "por_cobertura_protegida": {
+    "5 %": {
+      "minimo": -66.086,
+      "p10": -57.68772499999999,
+      "mediana": -25.011,
+      "p90": -11.408674999999999,
+      "maximo": -8.372,
+      "media": -31.36277569444444,
+      "grados_favorables": 960,
+      "empates": 0,
+      "conocidos_favorables": 0
+    },
+    "7,5 %": {
+      "minimo": -26.722,
+      "p10": -18.79596666666667,
+      "mediana": 7.334,
+      "p90": 26.476958333333336,
+      "maximo": 35.424,
+      "media": 5.668467361111112,
+      "grados_favorables": 320,
+      "empates": 0,
+      "conocidos_favorables": 640
+    },
+    "10 %": {
+      "minimo": 1.718,
+      "p10": 5.86515,
+      "mediana": 48.977999999999994,
+      "p90": 151.937075,
+      "maximo": 160.886,
+      "media": 70.05727708333333,
+      "grados_favorables": 0,
+      "empates": 0,
+      "conocidos_favorables": 960
+    }
+  },
+  "inversion_en_el_mismo_grafo": "D-K < -m al 5 % y D-K > m al 10 %. Clasificación descriptiva sobre estimaciones por grafo.",
+  "grafos_que_superan_cada_margen": {
+    "0": 960,
+    "1": 960,
+    "5": 931,
+    "10": 800,
+    "20": 449
+  }
+}

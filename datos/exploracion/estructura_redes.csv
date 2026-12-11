@@ -1,0 +1,7 @@
+grupo,medida,n,mean,min,q1,median,q3,max
+campana_completa,grado_medio_dirigido,5120,12.859375,4,8,12,16,24
+campana_completa,comunidades,5120,109.955078125,2,8,32,173,935
+campana_completa,fraccion_aristas_entre_comunidades,5120,0.221597081729,0.0296471111111,0.135304333333,0.214484875,0.30908528125,0.397399
+grupo_analizado,grado_medio_dirigido,1920,12.7083333333,4,8,12,16,24
+grupo_analizado,comunidades,1920,110.309895833,2,8,32,173.25,935
+grupo_analizado,fraccion_aristas_entre_comunidades,1920,0.222584921622,0.044101,0.136507166667,0.2145203125,0.30908528125,0.396674875

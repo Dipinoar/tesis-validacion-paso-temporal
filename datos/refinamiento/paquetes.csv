@@ -1,0 +1,4 @@
+archivo,bytes,sha256,parquet,filas,url
+refinamiento-fine.zip,38513873,c95d0b06e39bd4fddf52e4ee669ec3ba0063321ec542ae8a210e5148bf20a528,840,221040,https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/download/datos-tesis-1/refinamiento-fine.zip
+refinamiento-historica.zip,4463133,74b90b30abf9b1993a92f57fca62f4d8c84ad6a5f6cc113912c6b9a8e9aefec9,2,105600,https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/download/datos-tesis-1/refinamiento-historica.zip
+refinamiento-medium.zip,38522956,3e48747eb758bf43b4f4720dd84f422c82f708d7584e76b33062a532bcb92db9,840,221040,https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/download/datos-tesis-1/refinamiento-medium.zip

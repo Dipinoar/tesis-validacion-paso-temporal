@@ -1,0 +1,123 @@
+{
+  "candidateGrid": [
+    0.1,
+    0.05,
+    0.025,
+    0.0125,
+    0.00625
+  ],
+  "catalogIsolation": "no_productive_catalog_or_scenario_selection",
+  "comparison": {
+    "absoluteMargins": {
+      "cumulativeInfectionsPerCapitaByModel": {
+        "SIRA": 0.001,
+        "SISA": 0.01
+      },
+      "fractionEstimands": 0.001
+    },
+    "confidenceLevel": 0.95,
+    "precisionFractionOfMargin": 0.5,
+    "requires": [
+      "adjacent_finer",
+      "finest_reference"
+    ],
+    "rule": "graph_blocked_ensemble_difference_t_upper_bound_v1"
+  },
+  "expectedHorizonByModel": {
+    "SIRA": 160,
+    "SISA": 400
+  },
+  "independentNetworks": 20000,
+  "physicalHorizon": "same_predeclared_Hmax_as_production",
+  "population": 2048,
+  "preflightArms": [
+    {
+      "doseBasisPoints": 0,
+      "id": "control",
+      "policy": "none",
+      "scheduleByModel": {
+        "SIRA": "none",
+        "SISA": "none"
+      }
+    },
+    {
+      "doseBasisPoints": 100,
+      "id": "temporal_sentinel",
+      "policy": "random",
+      "scheduleByModel": {
+        "SIRA": "one_shot_infectious_timescale",
+        "SISA": "renew_each_infectious_timescale"
+      }
+    }
+  ],
+  "referenceTimeStep": 0.00625,
+  "rngCoupling": {
+    "dynamics": "independent_declared_seed_per_time_step",
+    "graphInitialAndPolicyTargets": "common_across_time_steps",
+    "pathwiseComparison": false
+  },
+  "rootSeed": 2026101801,
+  "schemaVersion": "campaign-v2-dt-preflight-protocol-v1",
+  "syntheticSuite": {
+    "epidemiology": {
+      "SIRA": {
+        "initialInfectedFraction": 0.02,
+        "parameterization": {
+          "delta": 0.0,
+          "gamma": 0.25,
+          "omega": 0.0,
+          "rho": 0.0
+        },
+        "reproductionProxy": 6.0
+      },
+      "SISA": {
+        "initialInfectedFraction": 0.02,
+        "parameterization": {
+          "delta": 0.125,
+          "gamma": 0.125,
+          "inactiveExitRate": 0.02,
+          "inactiveToInfectiousProbability": 0.5,
+          "infectiousExitRate": 0.25,
+          "infectiousToSusceptibleProbability": 0.5,
+          "omega": 0.01,
+          "rho": 0.01
+        },
+        "reproductionProxy": 6.0
+      }
+    },
+    "models": [
+      "SISA",
+      "SIRA"
+    ],
+    "network": {
+      "bridges": {
+        "communityAssortativityLowerBound": "max(0,1-0.40/randomMixing)",
+        "communityAssortativityQuantile": 0.5,
+        "communityAssortativityUpperBound": 0.95,
+        "individualAllocation": "beta-binomial-constrained-projection-v1",
+        "individualVariability": 0.3,
+        "mapping": "realized-random-mixing-v1",
+        "maximumMixing": 0.4
+      },
+      "communities": {
+        "family": "dirichlet_shares",
+        "fixedCount": 4,
+        "shareCoefficientOfVariation": 0.25
+      },
+      "degrees": {
+        "family": "tempered_power_law",
+        "inOutCorrelation": 0.5,
+        "structuralCapFactor": 1.0,
+        "tailExponent": 2.2,
+        "targetOverdispersion": 2.0
+      },
+      "meanDegree": 24
+    },
+    "transmissionModes": [
+      "frequency",
+      "density"
+    ]
+  },
+  "terminalWindowFraction": 0.2,
+  "trajectoriesPerNetwork": 1
+}

@@ -37,7 +37,7 @@ Sin esas variables, `rutas.py` busca los registros en las carpetas `analisis_cam
 
 ```sh
 for p in c3_cargar c3_verificar c3_descomposicion c3_mecanismo c3_regla_observable c3_varianza_anidada \
-         c2_verificar r4_verificar derivados figuras_revision semillas_rng_verificar; do
+         c2_verificar r4_verificar derivados figuras_revision semillas_rng_verificar cuenta_primer_orden; do
   .venv/bin/python verificacion/$p.py
 done
 ```
@@ -55,6 +55,7 @@ done
 | 9 | `derivados.py` | Cantidades de los capítulos 4 a 6 que no figuran en `datos/`, por ejemplo la regla del coeficiente de variación, la cobertura equivalente y los componentes de varianza. | los cinco paquetes, 1, 2 y 4 |
 | 10 | `figuras_revision.py` | Las 17 figuras de los capítulos 4 a 6 y del apéndice C, en PDF. | 9 |
 | 11 | `semillas_rng_verificar.py` | Vector de referencia de Philox4x32-10, semillas de las tres campañas y cadena de huellas del protocolo. | los cinco paquetes salvo `nominacion-landmarks` |
+| 12 | `cuenta_primer_orden.py` | Proporción de puentes de los protegidos y cuenta de primer orden del cambio de orden entre grado y nominación (secciones 4.7, 6.4 y 6.4.1). | `exploracion-parquet`, `nominacion-observation-episodes`, 9 |
 
 Con las versiones de `requirements.txt`, los 123 intervalos recalculados difieren de `intervalos_123.csv` en
 menos de 7 × 10⁻¹² en sus límites, y todas las semillas coinciden con las registradas.

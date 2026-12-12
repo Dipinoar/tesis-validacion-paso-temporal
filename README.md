@@ -28,3 +28,6 @@ gh release download datos-tesis-1 --repo Dipinoar/tesis-validacion-paso-temporal
 (cd paquetes && shasum -a 256 -c SHA256SUMS)
 ```
 
+## Verificación independiente
+
+La carpeta [verificacion](verificacion/) contiene los programas que recalculan desde estos registros los resultados de los capítulos 4 a 6 y comprueban las semillas y el generador de números aleatorios. Su README indica qué paquetes descargar y en qué orden ejecutarlos.

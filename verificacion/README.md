@@ -1,0 +1,64 @@
+# Verificación independiente
+
+Programas que recalculan desde los registros crudos los resultados de los capítulos 4 a 6 de la tesis y
+comprueban sus semillas, su generador de números aleatorios y la cadena de huellas del protocolo de la tercera
+campaña (apéndice D). Se escribieron en la revisión de diciembre de 2026, sin reutilizar los programas de
+análisis originales. No modifican los datos y escriben sus resultados en `verificacion/salidas/`, que git ignora.
+
+## Preparación
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/pip install -r verificacion/requirements.txt
+```
+
+Las tablas se leen de `datos/`. Los registros de simulación se descargan de la versión `datos-tesis-1`
+(unos 3,4 GB) y se descomprimen conservando sus rutas internas:
+
+```sh
+gh release download datos-tesis-1 --repo Dipinoar/tesis-validacion-paso-temporal --dir paquetes \
+  --pattern exploracion-parquet.zip --pattern saturacion-parquet.zip --pattern nominacion-outcomes.zip \
+  --pattern nominacion-observation-episodes.zip --pattern nominacion-landmarks.zip
+mkdir -p simulacion/exploracion simulacion/saturacion simulacion/nominacion
+unzip -q -o paquetes/exploracion-parquet.zip -d simulacion/exploracion
+unzip -q -o paquetes/saturacion-parquet.zip -d simulacion/saturacion
+for t in outcomes observation-episodes landmarks; do
+  unzip -q -o paquetes/nominacion-$t.zip -d simulacion/nominacion
+done
+export TESIS_EXPLORACION=$PWD/simulacion/exploracion TESIS_SATURACION=$PWD/simulacion/saturacion
+export TESIS_NOMINACION=$PWD/simulacion/nominacion
+```
+
+Sin esas variables, `rutas.py` busca los registros en las carpetas `analisis_campana_v2/datos`,
+`analisis_campana_v3/datos` y `analisis_campana_nominacion/datos` junto a este repositorio.
+`TESIS_SALIDAS` y `TESIS_FIGURAS` cambian la carpeta de resultados y la de figuras.
+
+## Orden de ejecución
+
+```sh
+for p in c3_cargar c3_verificar c3_descomposicion c3_mecanismo c3_regla_observable c3_varianza_anidada \
+         c2_verificar r4_verificar derivados figuras_revision semillas_rng_verificar; do
+  .venv/bin/python verificacion/$p.py
+done
+```
+
+| Orden | Programa | Qué comprueba o produce | Registros que usa |
+| ---: | --- | --- | --- |
+| 1 | `c3_cargar.py` | Reúne los 1 032 960 desenlaces de la tercera campaña. | `nominacion-outcomes` |
+| 2 | `c3_verificar.py` | Recalcula los 123 intervalos y los compara con `datos/nominacion/tablas/intervalos_123.csv`; celda principal, familias, mezcla, pesos y heterogeneidad. | 1 |
+| 3 | `c3_descomposicion.py` | Descomposición de cada contraste en volumen y fracción en las 41 celdas. | 1 |
+| 4 | `c3_mecanismo.py` | Grado y puentes verdaderos de entrevistados y nominados por familia y cuota. | `nominacion-observation-episodes` |
+| 5 | `c3_regla_observable.py` | Si el coeficiente de variación del grado observado predice el signo de grado menos nominación. | `nominacion-observation-episodes`, 2 |
+| 6 | `c3_varianza_anidada.py` | Componentes de varianza entre grafos, observaciones y réplicas en la celda principal. | 2 |
+| 7 | `c2_verificar.py` | Cargas y grado menos nominación de la segunda campaña desde sus 718 080 desenlaces. | `saturacion-parquet` |
+| 8 | `r4_verificar.py` | Contrastes del refinamiento temporal, sesgo del paso en los niveles y extrapolación de Richardson. | `datos/refinamiento/tablas` |
+| 9 | `derivados.py` | Cantidades de los capítulos 4 a 6 que no figuran en `datos/`, por ejemplo la regla del coeficiente de variación, la cobertura equivalente y los componentes de varianza. | los cinco paquetes, 1, 2 y 4 |
+| 10 | `figuras_revision.py` | Las 17 figuras de los capítulos 4 a 6 y del apéndice C, en PDF. | 9 |
+| 11 | `semillas_rng_verificar.py` | Vector de referencia de Philox4x32-10, semillas de las tres campañas y cadena de huellas del protocolo. | los cinco paquetes salvo `nominacion-landmarks` |
+
+Con las versiones de `requirements.txt`, los 123 intervalos recalculados difieren de `intervalos_123.csv` en
+menos de 7 × 10⁻¹² en sus límites, y todas las semillas coinciden con las registradas.
+
+Las partes 2 y 4b a 4d de `semillas_rng_verificar.py` necesitan la configuración, el diseño y los sellos de
+producción, que no están en este repositorio (`TESIS_CODIGO`); si faltan, el programa las omite y lo indica.
+Las figuras usan Arial; si la fuente no está instalada, matplotlib usa otra y lo advierte.

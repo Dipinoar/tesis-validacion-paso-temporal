@@ -1,8 +1,8 @@
 # Verificación independiente
 
-Programas que recalculan desde los registros crudos los resultados de los capítulos 4 a 6 de la tesis y
+Los programas de los capítulos 4 a 6 recalculan los resultados desde los registros crudos y
 comprueban sus semillas, su generador de números aleatorios y la cadena de huellas del protocolo de la tercera
-campaña (apéndice D). Se escribieron en la revisión de diciembre de 2026, sin reutilizar los programas de
+campaña (apéndice C). Se escribieron en la revisión de diciembre de 2026, sin reutilizar los programas de
 análisis originales. No modifican los datos y escriben sus resultados en `verificacion/salidas/`, que git ignora.
 
 ## Preparación
@@ -11,6 +11,10 @@ análisis originales. No modifican los datos y escriben sus resultados en `verif
 python3.12 -m venv .venv
 .venv/bin/pip install -r verificacion/requirements.txt
 ```
+
+Para el **capítulo 7 y los análisis posteriores del apéndice C**, sigue las [instrucciones de evaluación del CV inicial](../datos/evaluacion_cv/). Esa prueba usa el programa original y los datos del repositorio.
+
+## Capítulos 4 a 6
 
 Las tablas se leen de `datos/`. Los registros de simulación se descargan de la versión `datos-tesis-1`
 (unos 3,4 GB) y se descomprimen conservando sus rutas internas:

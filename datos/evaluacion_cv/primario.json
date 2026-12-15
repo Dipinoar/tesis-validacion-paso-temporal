@@ -1,0 +1,34 @@
+{
+  "unidad": "cruces acumulados por mil nodos",
+  "grafos": 1440,
+  "estratos": 180,
+  "trayectorias": 11520,
+  "grafos_con_cambio": 75,
+  "observaciones_suma_cero": 0,
+  "cobertura_conjunta_nominal": 0.95,
+  "nivel_unilateral": 0.975,
+  "contrastes": {
+    "D_menos_R": {
+      "media": -4.745866145833333,
+      "ee": 0.059194659705895006,
+      "gl": 123.47572691876752,
+      "limite_inferior": -4.863033860696341,
+      "estado": "estimado"
+    },
+    "K_menos_R": {
+      "media": 7.910435300925926,
+      "ee": 0.060651581679225554,
+      "gl": 116.68881349285333,
+      "limite_inferior": 7.7903146745280365,
+      "estado": "estimado"
+    }
+  },
+  "ganancia_frente_a_mejor_fija": -4.745866145833333,
+  "limite_inferior_frente_a_mejor_fija": -4.863033860696341,
+  "superioridad_conjunta": false,
+  "ambos_limites_superan_uno": false,
+  "sha256_entrada": "7727777fbc956cd84c6bf2488944c203dd5a6099ce50cf872597429e0993bd5e",
+  "sha256_diseno": "61bf3752a44c3be2d54b3ef5eaf1f975cdde23f26ce905488af938b0fbf010e4",
+  "sha256_manifiesto": "7be875f1b5319f7b37da803afac7fd33473ad5162096a85f7a3fd6543c3a2dbe",
+  "sha256_analisis": "13db96e23a3fde668420ed41a22df2640eaa942dd03a3e9c826ec46436168699"
+}

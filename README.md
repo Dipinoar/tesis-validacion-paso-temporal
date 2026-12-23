@@ -2,26 +2,38 @@
 
 Material complementario de *Focalización de la protección temporal con información local. Cuándo conviene el grado observado y cuándo la nominación de contactos en redes dirigidas con comunidades*, tesis de Magíster en Estadística de Diego Pino. Las redes, los participantes y los episodios provienen de simulaciones.
 
-## Elegir un conjunto
+## Resultados y datos
 
-| Conjunto | Qué contiene | Dónde empezar |
-| --- | --- | --- |
-| Exploración | Escenarios, redes, 665.600 desenlaces y sus hitos. Incluye las tablas de los contrastes de dosis del capítulo 4. | [Datos y tablas de exploración](datos/exploracion/) |
-| Saturación | Seis tablas por cada uno de los 960 grafos. Incluye 718.080 desenlaces y las comparaciones del capítulo 5. | [Datos y tablas de saturación](datos/saturacion/) |
-| Nominación | Siete tablas por cada uno de los 960 grafos. Incluye 1.032.960 desenlaces, los 123 intervalos del capítulo 6 y el mapa de las 41 combinaciones. El piloto de selección se distribuye por separado. | [Datos y tablas de nominación](datos/nominacion/) |
-| Evaluación del CV inicial | Dos muestras iniciales y ocho desenlaces por grafo. Los 1.440 grafos nuevos permiten evaluar el corte de 0,40 en el capítulo 7. | [Datos y reproducción del análisis](datos/evaluacion_cv/) |
-| Refinamiento temporal | Los 120 grafos de la comprobación de sensibilidad, con sus dos mallas refinadas y la referencia histórica. | [Datos y tablas del refinamiento](datos/refinamiento/) |
-| Validación del paso temporal | Protocolo, resultados agregados de las 400.000 ejecuciones de octubre, 256 comparaciones y los estadísticos conservados en 320 bloques. | [Protocolo y datos de validación](datos/validacion/) |
+| Pregunta | Material | Desenlaces de estudio |
+| --- | --- | ---: |
+| ¿Cómo influyen las coberturas y el escenario de red? | [Exploración y contrastes de dosis](datos/exploracion/) | 665.600 |
+| ¿Cuánto cambia el resultado al variar los cupos por entrevista? | [Saturación en 960 grafos](datos/saturacion/) | 718.080 |
+| ¿Qué pasa cuando se repiten los nombres? | [Nominación y 123 intervalos en 41 combinaciones](datos/nominacion/) | 1.032.960 |
+| ¿Sirve el corte de 0,40 del coeficiente de variación (CV)? | [Evaluación inicial en 1.440 grafos](datos/evaluacion_cv/) | 11.520 |
+| ¿Ayuda combinar el CV y la media inicial de vecinos a cuota fija? | [Desarrollo y reserva independiente](datos/ampliacion_cv/) | 27.200 |
+| ¿Qué aportan la información inicial (F), la conectividad (G) y la prioridad a personas nuevas (T)? | [Regla para 15 combinaciones y tres contrastes confirmatorios](datos/fgt/) | 124.800 |
+| **Total** | | **2.580.160** |
 
-Las cuatro campañas suman 2.428.160 desenlaces finales. El refinamiento y los controles técnicos se contabilizan aparte. El refinamiento reutiliza grafos de nominación. La validación de octubre emplea cuatro casos sintéticos propios.
+Cada desenlace corresponde a una trayectoria de simulación. Varias trayectorias comparten red y entrevista inicial. Los análisis conservan ese emparejamiento. El total incluye el piloto de F, G y T una sola vez. El [refinamiento temporal](datos/refinamiento/) aporta 9.600 desenlaces adicionales en 120 grafos de nominación. La [validación del paso temporal](datos/validacion/) y los controles técnicos se contabilizan aparte.
+
+## Reproducir los análisis con información inicial
+
+La [prueba del corte inicial](datos/evaluacion_cv/) usa Python. Para la [ampliación a cuota fija](datos/ampliacion_cv/) y la [regla con 15 combinaciones de cuotas](datos/fgt/) basta R base. Desde la raíz del repositorio, ejecuta
+
+```sh
+Rscript --vanilla verificacion/ampliacion_cv.R
+Rscript --vanilla verificacion/fgt/comprobar.R
+```
+
+Los programas comprueban los datos, reajustan las reglas con el desarrollo y cotejan los contrastes de las reservas con las tablas publicadas. Para evaluar una combinación concreta, consulta la [ecuación y el ejemplo de uso](datos/fgt/#regla-de-decisión).
 
 ## Descargar
 
-[Descargar el repositorio actual (ZIP)](https://github.com/Dipinoar/tesis-validacion-paso-temporal/archive/refs/heads/main.zip). Incluye los datos y programas necesarios para reproducir la evaluación del CV inicial. La [versión histórica datos-tesis-1](https://github.com/Dipinoar/tesis-validacion-paso-temporal/archive/refs/tags/datos-tesis-1.zip) conserva las tres primeras campañas y el refinamiento.
+[Descargar el repositorio actual (ZIP)](https://github.com/Dipinoar/tesis-validacion-paso-temporal/archive/refs/heads/main.zip). Incluye las tres evaluaciones con información inicial y sus programas. La [versión histórica datos-tesis-1](https://github.com/Dipinoar/tesis-validacion-paso-temporal/archive/refs/tags/datos-tesis-1.zip) conserva las tres primeras campañas y el refinamiento.
 
 Los registros de las tres primeras campañas y del refinamiento se distribuyen en 13 paquetes ZIP que conservan los 14.974 Parquet originales (6,27 GB antes de empaquetarlos). [Descargar los paquetes de simulación](https://github.com/Dipinoar/tesis-validacion-paso-temporal/releases/tag/datos-tesis-1) · [Consultar tamaños y huellas de los paquetes](descargas.csv)
 
-Para descargar todos los ZIP de simulación con GitHub CLI y comprobar su integridad en macOS o Linux:
+Para descargar todos los ZIP de simulación con GitHub CLI y comprobar su integridad en macOS o Linux, ejecuta
 
 ```sh
 gh release download datos-tesis-1 --repo Dipinoar/tesis-validacion-paso-temporal --pattern '*.zip' --dir paquetes
@@ -29,6 +41,6 @@ gh release download datos-tesis-1 --repo Dipinoar/tesis-validacion-paso-temporal
 (cd paquetes && shasum -a 256 -c SHA256SUMS)
 ```
 
-## Verificación independiente
+## Verificación independiente de los primeros conjuntos
 
-La carpeta [verificacion](verificacion/) contiene los programas que recalculan desde estos registros los resultados de los capítulos 4 a 6 y comprueban las semillas y el generador de números aleatorios. Su README indica qué paquetes descargar y en qué orden ejecutarlos.
+La carpeta [verificacion](verificacion/) contiene los programas que recalculan los resultados de exploración, saturación y nominación y comprueban las semillas y el generador de números aleatorios. Las referencias a capítulos y figuras en los archivos históricos conservan la numeración de la versión en que se documentó cada análisis.

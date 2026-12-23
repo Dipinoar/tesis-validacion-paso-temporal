@@ -5,6 +5,8 @@ comprueban sus semillas, su generador de números aleatorios y la cadena de huel
 campaña (apéndice C). Se escribieron en la revisión de diciembre de 2026, sin reutilizar los programas de
 análisis originales. No modifican los datos y escriben sus resultados en `verificacion/salidas/`, que git ignora.
 
+La [ampliación del CV](../datos/ampliacion_cv/) y [F, G y T](../datos/fgt/) se reproducen con R base desde la raíz del repositorio. Cada carpeta documenta el comando, las unidades y la regla utilizada. Las instrucciones de Python que siguen corresponden a los análisis anteriores.
+
 ## Preparación
 
 ```sh

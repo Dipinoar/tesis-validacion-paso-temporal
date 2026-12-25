@@ -10,6 +10,8 @@ La regla F ajusta la elección entre grado observado (D) y nominación con susti
 
 Las tres pruebas cumplieron los criterios del [plan de análisis](plan.md). En F, el ahorro medio quedó por debajo del margen de un cruce por mil. El [desglose por cuota](ganancia_f.csv) es descriptivo. El [detalle de G y T](contexto_gt.csv) y los [contrastes](contrastes.csv) conservan la precisión del análisis.
 
+Como referencia descriptiva, un oráculo que elige después de observar la carga media de las dos muestras de cada grafo y combinación de cuotas habría ahorrado 0,344 cruces por mil frente a la tabla. La regla F recuperó el 93,0 % de esa ganancia. Permitir al oráculo elegir por separado en cada muestra eleva la referencia a 0,365.
+
 ## Regla de decisión
 
 Sean $m$ la fracción entrevistada, $q$ la fracción protegida y $s=q/m$ la saturación. La primera muestra aporta el coeficiente de variación $\mathrm{CV}_0$ y la media de vecinos $\bar{k}_0$. La regresión lineal múltiple ponderada usa las transformaciones

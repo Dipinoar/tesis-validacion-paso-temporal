@@ -5,9 +5,20 @@ comprueban sus semillas, su generador de números aleatorios y la cadena de huel
 campaña (apéndice C). Se escribieron en la revisión de diciembre de 2026, sin reutilizar los programas de
 análisis originales. No modifican los datos y escriben sus resultados en `verificacion/salidas/`, que git ignora.
 
-La [ampliación del CV](../datos/ampliacion_cv/) y [F, G y T](../datos/fgt/) se reproducen con R base desde la raíz del repositorio. Cada carpeta documenta el comando, las unidades y la regla utilizada. Las instrucciones de Python que siguen corresponden a los análisis anteriores.
+## Información inicial y estabilidad numérica
 
-## Preparación
+La [ampliación del CV](../datos/ampliacion_cv/) y [F, G y T](../datos/fgt/) se reproducen con R base. Cada carpeta documenta el comando, las unidades y la regla utilizada.
+
+Para los análisis posteriores, desde la raíz del repositorio y con R 4.5 o posterior, ejecuta
+
+```sh
+Rscript --vanilla verificacion/diagnostico_temporal.R
+Rscript --vanilla verificacion/robustez.R
+```
+
+El primer programa verifica los 144 pares del [diagnóstico temporal](../datos/diagnostico_temporal/). El segundo ejecuta los verificadores de la [ecuación continua](continua/comprobar.R) y de la [equivalencia de G y M](estabilidad_gm/comprobar.R). Después reproduce los análisis exploratorios por perfil de red y saturación, la calibración y la sensibilidad al paso temporal. Los programas muestran los resultados en consola y se detienen si las comprobaciones fallan.
+
+## Preparación de los análisis anteriores en Python
 
 ```sh
 python3.12 -m venv .venv

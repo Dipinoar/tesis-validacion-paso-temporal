@@ -43,6 +43,17 @@ for (i in seq_len(nrow(g))) {
   cotejar(mean(h$ahorro), g$ahorro_por_mil[i])
 }
 cotejar(mean(g$ahorro_por_mil), res$contrastes$efecto[1])
+
+# Comparación descriptiva. El oráculo elige con los desenlaces de la reserva.
+id <- interaction(d$grafo, d$m_ppm, d$s_pct, drop = TRUE)
+stopifnot(nlevels(id) == 3600L, all(table(id) == 2L))
+oraculo <- function(delta) weighted.mean(((delta > 0) - d$tabla_K)*d$delta, d$peso)
+por_estrato <- oraculo(ave(d$delta, id, FUN = mean))
+por_muestra <- oraculo(d$delta)
+fraccion <- res$contrastes$efecto[1]/por_estrato
+cotejar(c(por_estrato, por_muestra, fraccion), c(0.343819203704, 0.364934611111, 0.93019409372))
+print(c(oraculo_estrato = por_estrato, oraculo_muestra = por_muestra, fraccion_F = fraccion))
+
 gt <- leer("contexto_gt.csv")
 stopifnot(identical(gt$condicion, c("grado8", "grado16", "delta", "prioridad")),
           all(gt$bloques == c(rep(nrow(res$bloques_G), 2), rep(nrow(res$referencia_T), 2))))

@@ -18,6 +18,26 @@ Rscript --vanilla verificacion/robustez.R
 
 El primer programa verifica los 144 pares del [diagnóstico temporal](../datos/diagnostico_temporal/). El segundo ejecuta los verificadores de la [ecuación continua](continua/comprobar.R) y de la [equivalencia de G y M](estabilidad_gm/comprobar.R). Después reproduce los análisis exploratorios por perfil de red y saturación, la calibración y la sensibilidad al paso temporal. Los programas muestran los resultados en consola y se detienen si las comprobaciones fallan.
 
+La [validación de la mezcla](../datos/mu/) se verifica con `Rscript --vanilla verificacion/mu/comprobar.R`. Usa las 57.600 trayectorias de ese estudio y los coeficientes registrados de la ecuación continua.
+
+## Análisis complementarios
+
+Los siguientes programas son exploratorios. Se ejecutan desde la raíz con R base 4.5 o posterior. Los datos ya están en el repositorio. Cada comando reconstruye sus resultados en memoria.
+
+| Comando | Resultado |
+| --- | --- |
+| `Rscript --vanilla verificacion/descriptivos.R` | [Actividad y carga en el tiempo, estructura y distribución de vecinos](../datos/descriptivos/). |
+| `Rscript --vanilla verificacion/oraculo.R` | Valor de las cuotas y de la primera muestra frente a la mejor política fija y al oráculo por muestra. Se intercambian las dos realizaciones para separar elección y evaluación. |
+| `Rscript --vanilla verificacion/renovacion.R` | Cambio de T entre el 80 % y el 90 % de saturación con 10 % de entrevistas. |
+| `Rscript --vanilla verificacion/escala.R` | Error absoluto y cuadrático, ahorro por mezcla y cuota y sensibilidad de la corrección. |
+| `Rscript --vanilla verificacion/penalizacion.R` | Coeficientes y decisiones al retirar la penalización en las dos regresiones con grados. |
+
+**Oráculo.** Las cuotas recuperaron el 94,0 % y el 89,6 % del margen observado entre elegir siempre por grado y elegir retrospectivamente la menor carga de D y K en cada muestra. En las 16 combinaciones nuevas, la distancia de 0,047 cruces por mil desde la regla con grados hasta el oráculo estima una cota superior del ahorro medio adicional dentro de ese par de políticas. Su límite superior unilateral exploratorio del 97,5 % es 0,053.
+
+**Renovación.** La prueba registrada de T corresponde al 75 % de saturación. El análisis posterior compara redes distintas en 50 estratos comunes a las dos cuotas dentro de cada panel. En la reserva T pasó de −1,924 a +1,033. La nominación mantuvo la menor carga en ambas cuotas. El cambio se refiere al efecto de priorizar personas nuevas sobre la diferencia de carga.
+
+**Escala y elección.** Se promedian primero las decisiones de cada red. Los intervalos t se ajustan por Bonferroni por separado para 16 comparaciones de ahorro por saturación y mezcla, 32 por combinación de cuotas en los dos estudios y 45 por subgrupo marginal de la corrección estimada. Con un 8 % de entrevistas y un 6,2 % de protección, la muestra evitó 2,070 cruces por mil (1,632 a 2,507) y 2,003 (1,551 a 2,455), respectivamente. Los ajustes cubren cada familia de comparaciones y dejan abierta la incertidumbre por la selección posterior de las preguntas.
+
 ## Preparación de los análisis anteriores en Python
 
 ```sh

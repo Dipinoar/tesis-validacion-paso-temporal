@@ -1,0 +1,18 @@
+{
+  "fecha_local": "2026-12-27T22:30:01-03:00",
+  "registro_original": "068c5050268acb43442fe663e37c89f12ad02c2583c4c6e97779149ae524dbb4",
+  "protocolo_original": "cf45ea0cd2694b652a3fd3fe956a761067876ae2c66d524f9b73cb4df094e7f0",
+  "adenda_sha256": "7418920b2c95af41fe292e9614102ef101883544e55868c056afeaa9ed07856b",
+  "metadatos_previos": {
+    "consulta_utc": "2026-12-28T01:28:03+00:00",
+    "supervisor": "ACTIVE",
+    "control_verificado": true,
+    "total_persistido": 4472,
+    "sello_global": false,
+    "cierre_confirmado": false
+  },
+  "contrastes_originales": 12,
+  "simetricos_independientes_secundarios": 3,
+  "bonferroni_complementario": 15,
+  "alpha_familiar": 0.05
+}

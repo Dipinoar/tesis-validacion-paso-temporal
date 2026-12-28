@@ -20,6 +20,8 @@ El primer programa verifica los 144 pares del [diagnóstico temporal](../datos/d
 
 La [validación de la mezcla](../datos/mu/) se verifica con `Rscript --vanilla verificacion/mu/comprobar.R`. Usa las 57.600 trayectorias de ese estudio y los coeficientes registrados de la ecuación continua.
 
+Para la [pregunta sobre contactos externos](../datos/encuesta/), ejecuta `Rscript --vanilla verificacion/encuesta/comprobar.R`. El programa reconstruye la referencia de cuotas y grados en las dos reservas, comprueba que sus redes sean distintas y reproduce la potencia y los intervalos de la tabla 4.4. La [guía de reproducción](../datos/encuesta/#reproducción) incluye un segundo cálculo en Python y los pasos opcionales para volver a simular las respuestas.
+
 ## Análisis complementarios
 
 Los siguientes programas son exploratorios. Se ejecutan desde la raíz con R base 4.5 o posterior. Los datos ya están en el repositorio. Cada comando reconstruye sus resultados en memoria.
